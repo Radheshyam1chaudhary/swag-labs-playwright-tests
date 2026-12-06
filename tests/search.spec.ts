@@ -1,3 +1,4 @@
+
 import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/LoginPage';
 import { SearchPage } from '../pages/SearchPage';
@@ -17,6 +18,17 @@ test.describe('TC-02: Product Catalog, Sorting & Details', () => {
     const priceTexts = await searchPage.itemPrices.allTextContents();
     const prices = priceTexts.map((p) => parseFloat(p.replace('$', '')));
     const sorted = [...prices].sort((a, b) => a - b);
+
+    expect(prices).toEqual(sorted);
+  });
+
+  test('Positive: sort products by price high to low', async ({ page }) => {
+    const searchPage = new SearchPage(page);
+    await searchPage.sortBy('hilo');
+
+    const priceTexts = await searchPage.itemPrices.allTextContents();
+    const prices = priceTexts.map((p) => parseFloat(p.replace('$', '')));
+    const sorted = [...prices].sort((a, b) => b - a);
 
     expect(prices).toEqual(sorted);
   });
